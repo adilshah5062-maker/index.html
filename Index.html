@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAWABI – Indian Luxury</title>
+<style>
+:root{--bg:#faf8f3;--ink:#1b1a17;--mut:#6f6a5d;--gold:#b8902a;--gl:#f0d680;--line:#e6dfcc;--blk:#0a0a0a;
+--gg:linear-gradient(100deg,#8a6a1c,#f6e08f 35%,#d4af37 55%,#fff1b8 70%,#a8801f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select,textarea{font:inherit}
+.gold{background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--blk);color:#fff}
+header button{background:none;border:0;color:var(--gl);font-size:22px;cursor:pointer}
+.brand{font:700 22px Georgia,serif;letter-spacing:.14em}
+#q{flex:1;min-width:0;padding:9px 12px;border-radius:6px;border:0}
+#cb,#wb{font-size:16px!important;white-space:nowrap}#cb b,#wb b{background:var(--gold);color:#000;border-radius:20px;padding:1px 8px;font-size:13px}
+.hero{background:radial-gradient(ellipse at 50% 0,#2e240c,#000 70%);text-align:center;padding:34px 16px}
+.hero h1{margin:0;font:700 clamp(36px,10vw,72px) Georgia,serif;letter-spacing:.06em}
+.hero p{margin:6px 0 0;color:var(--gl);font:italic 22px Georgia,serif}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px;max-width:1200px;margin:auto}
+.chips button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 16px;cursor:pointer}
+.chips button.on{background:var(--blk);color:var(--gl);border-color:var(--blk)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px;padding:0 14px 30px;max-width:1200px;margin:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:1;background:#efe9d8;display:grid;place-items:center}.pic img{width:100%;height:100%;object-fit:cover}.pic b{font:700 54px Georgia,serif;color:var(--gold)}
+.inf{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.ct{font-size:13px;color:var(--mut)}h3{margin:0;font-size:16px}.inf p{margin:0;font-size:14px;color:var(--mut)}
+.pr{font-weight:700;font-size:18px;color:var(--gold);margin:4px 0}
+.inf select{padding:6px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.btn,.add{background:var(--blk);color:var(--gl);border:0;border-radius:6px;padding:10px 14px;cursor:pointer;text-align:center;text-decoration:none;display:inline-block}
+.add{margin-top:auto}.btn.g{background:var(--gold);color:#000}.btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:30px}
+footer{background:var(--blk);color:#cfc6ad;text-align:center;padding:26px 14px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20;display:none}
+#dr{position:fixed;top:0;bottom:0;left:0;width:270px;max-width:80vw;background:#fff;z-index:21;transform:translateX(-100%);transition:transform .25s;padding:18px;overflow:auto}
+body.mo #ov{display:block}body.mo #dr{transform:none}
+#dr a,#dr button.m{display:block;width:100%;text-align:left;padding:12px 4px;border:0;background:none;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:17px;cursor:pointer}
+#dr .sub{padding-left:14px;display:none}#dr .sub.show{display:block}#dr .sub button{font-size:15px;color:var(--mut)}
+dialog{border:0;border-radius:10px;width:min(560px,94vw);max-height:92vh;padding:18px}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h2{margin:0 0 10px}label{display:block;font-size:14px;color:var(--mut);margin:10px 0 3px}
+dialog input,dialog select,dialog textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:6px}
+dialog input[type=radio]{width:auto}.pay label{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:16px;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.row img,.row i{width:46px;height:46px;border-radius:6px;object-fit:cover;background:#efe9d8;flex:none}
+.row div{flex:1;min-width:0}.row input.pp{width:90px}.sm{padding:5px 10px;font-size:14px}
+.tot{font-size:20px;font-weight:700;display:flex;justify-content:space-between;margin:12px 0}.note{font-size:13px;color:var(--mut)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.ok{background:#f3ecd2;border:1px solid var(--gold);border-radius:8px;padding:12px;margin:10px 0}
+.big{display:block;width:100%;margin:8px 0;padding:14px;font-size:17px}
+#ob{position:fixed;left:0;right:0;bottom:0;z-index:15;display:none;gap:8px;align-items:center;justify-content:center;padding:10px;background:var(--blk);color:var(--gl)}
+.th{display:flex;gap:6px;margin:8px 0;overflow-x:auto}.th img{width:54px;height:54px;object-fit:cover;border-radius:6px;cursor:pointer;border:1px solid var(--line)}
+#bi{width:100%;max-height:60vh;object-fit:contain;background:#efe9d8;border-radius:8px}
+header{flex-wrap:wrap}.sb{flex:1;display:flex;gap:6px;min-width:0}.sb button{background:#222;border-radius:6px;padding:2px 10px;font-size:18px}.sb button.on{background:var(--gold)}
+@media(max-width:560px){.sb{flex:1 1 100%;order:9}}
+#offb{background:var(--gg);color:#000;text-align:center;padding:8px 12px;font-weight:700}
+.card{position:relative}.hb{position:absolute;top:8px;right:8px;z-index:2;background:#fff;border:0;border-radius:50%;width:34px;height:34px;font-size:20px;cursor:pointer;color:#888}.hb.on{color:#d11}
+.off{position:absolute;top:8px;left:8px;z-index:2;background:#d11;color:#fff;border-radius:4px;padding:2px 7px;font-size:12px;font-weight:700}
+.was{color:var(--mut);text-decoration:line-through;font-size:14px;font-weight:400;margin-left:6px}
+.st{color:var(--gold);font-size:15px;letter-spacing:1px}.nr{font-size:12px;color:#b3261e;font-weight:600;margin-top:6px}
+.hl{margin:2px 0;padding-left:16px;font-size:13px;color:var(--mut)}
+.rel{display:flex;gap:8px;overflow-x:auto}.rel div{min-width:110px;max-width:110px;cursor:pointer;font-size:13px}.rel img,.rel i{display:block;width:110px;height:110px;object-fit:cover;background:#efe9d8;border-radius:6px}
+.rv{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}.row{flex-wrap:wrap}
+#sp{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#2e240c,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;transition:opacity .7s,visibility .7s}
+#sp.hide{opacity:0;visibility:hidden}#sp .lg{width:130px;height:130px}
+#sp .lg path,#sp .lg circle{fill:none;stroke:url(#gg2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2s ease forwards}
+#sp .lg .c2{animation-delay:.5s}@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.sn{font:700 clamp(38px,12vw,64px) Georgia,serif;letter-spacing:.2em;margin-top:14px;opacity:0;animation:fi 1s 1.2s forwards}
+.stg{color:var(--gl);font:italic 20px Georgia,serif;opacity:0;animation:fi 1s 1.8s forwards}
+.sc{margin-top:28px;font:600 20px Georgia,serif;letter-spacing:.08em;opacity:0;animation:fi 1s 2.4s forwards}.sc small{color:var(--gl);letter-spacing:.3em;font-size:13px}
+.sk{position:absolute;bottom:20px;font-size:12px;color:#8a8062}
+#ordb{background:none;border:0;color:var(--gl);cursor:pointer;font-size:16px!important;white-space:nowrap}#ordb b{background:var(--gold);color:#000;border-radius:20px;padding:1px 8px;font-size:13px}
+.x{position:sticky;top:0;display:block;margin:-4px -4px -32px auto;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:var(--blk);color:var(--gl);font-size:18px;line-height:36px;cursor:pointer;z-index:5}
+dialog h2{padding-right:44px}
+.oc{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;background:#fff}.oc pre{margin:6px 0;white-space:pre-wrap;font:inherit;font-size:14px;color:var(--mut)}
+.bd{display:inline-block;background:#f3ecd2;border:1px solid var(--gold);border-radius:12px;padding:1px 10px;font-size:12px;font-weight:700;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="sp"><svg class="lg" viewBox="0 0 120 120"><defs><linearGradient id="gg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".5" stop-color="#f6e08f"/><stop offset="1" stop-color="#b8902a"/></linearGradient></defs><circle pathLength="1" cx="60" cy="62" r="52"/><path class="c2" pathLength="1" d="M42 90V48L78 90V48"/><path class="c2" pathLength="1" d="M40 38L48 26L60 36L72 26L80 38"/></svg>
+<div class="sn gold" id="sn">NAWABI</div><div class="stg">Indian Luxury</div><div class="sc">Adil Shah<br><small>CEO</small></div><div class="sk">tap to skip</div></div>
+<header>
+  <button id="mb" aria-label="Menu">☰</button>
+  <span class="brand gold" id="bn">NAWABI</span>
+  <div class="sb"><input id="q" type="search" placeholder="Search products"><button id="mic" aria-label="Voice search">🎤</button></div>
+  <button id="wb" aria-label="Favourites">♥ <b id="wc">0</b></button><button id="ordb" aria-label="Track Order">📦 Track</button><button id="cb">Cart <b id="cc">0</b></button>
+</header>
+<div id="offb" style="display:none"></div>
+<div id="ov"></div>
+<nav id="dr">
+  <button class="x" aria-label="Close menu" style="position:absolute;top:10px;right:10px;margin:0" onclick="document.body.classList.remove('mo')">✕</button>
+  <div class="brand gold" style="margin-bottom:8px">NAWABI</div>
+  <button class="m" id="mh">Home</button>
+  <button class="m" id="mc">Categories ▾</button>
+  <div class="sub" id="cl"></div>
+  <button class="m" id="mk">📦 Track Order</button><button class="m" id="mw">♥ Favourites</button><button class="m" id="mhc">Help Centre</button>
+  <button class="m" id="ms">Settings (Owner only)</button>
+  <a id="mt" href="#" target="_blank" rel="noopener">Contact</a>
+</nav>
+
+<div class="hero"><h1 class="gold" id="hn">NAWABI</h1><p>Indian Luxury</p></div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<footer><b class="gold" id="fn" style="font-size:20px">NAWABI</b><br>Indian Luxury<br>
+<button class="btn o" id="fk" style="margin:12px 6px 0">Track Order</button><button class="btn o" id="fh" style="margin:12px 6px 0">Help Centre</button>
+<a id="ft" class="btn g" href="#" target="_blank" rel="noopener" style="margin:12px 6px 12px">Message us on WhatsApp</a><br>
+<div id="fpo" style="font-size:13px;margin-top:8px"></div><span id="fp"></span><br>CEO: Adil Shah</footer>
+
+<dialog id="dc"><h2>Your cart</h2><div id="cbody"></div></dialog>
+<dialog id="dt"></dialog>
+<dialog id="da"></dialog>
+<dialog id="dp"></dialog>
+<dialog id="dh"></dialog>
+<div id="ob"><b>Owner mode</b><button class="btn g sm" onclick="editId=null;adm();$('#da').showModal()">+ Naya product / Photo</button><button class="btn o sm" onclick="adm();$('#da').showModal()">Settings &amp; Orders</button><button class="btn o sm" onclick="own=false;ownUI()">Logout</button></div>
+<script id="seed" type="application/json">null</script>
+<script>
+var $=function(s){return document.querySelector(s)};
+var DEF={v:0,cfg:{name:"NAWABI",phone:"919284478628",upi:"",pin:"1234",offer:{on:true,txt:"Grand Indian Luxury Sale",pct:10}},
+cats:["Men’s Fashion","Women’s Fashion","Pants & Clothing","Shoes","Accessories","Chocolates & Gifts","AutoCAD & Bikes"],
+prods:[
+{id:"p1",title:"Classic Cotton Shirt",cap:"Soft, breathable, everyday wear",price:999,cat:"Men’s Fashion",sizes:"S,M,L,XL",img:""},
+{id:"p2",title:"Evening Dress",cap:"Elegant fit for parties",price:1899,cat:"Women’s Fashion",sizes:"S,M,L",img:""},
+{id:"p3",title:"Slim Fit Pant",cap:"Stretch fabric, all-day comfort",price:1299,cat:"Pants & Clothing",sizes:"28,30,32,34",img:""},
+{id:"p4",title:"Casual Sneakers",cap:"Light and sturdy",price:1799,cat:"Shoes",sizes:"6,7,8,9,10",img:""},
+{id:"p5",title:"Aviator Goggles",cap:"UV protection",price:799,cat:"Accessories",sizes:"",img:""},
+{id:"p6",title:"Chocolate Gift Box",cap:"Perfect for gifting",price:599,cat:"Chocolates & Gifts",sizes:"",img:""},
+{id:"p7",title:"AutoCAD Drawing Service",cap:"2D plan / drawing, fast delivery",price:499,cat:"AutoCAD & Bikes",sizes:"",img:"",hl:"Accurate 2D drawing, PDF + DWG file, Quick delivery"},
+{id:"p8",title:"Bike Accessories Kit",cap:"Grip, mirror & cover set",price:1499,cat:"AutoCAD & Bikes",sizes:"",img:"",hl:"Universal fit, Weather resistant, Easy install"}]};
+var S=DEF;
+try{var A=JSON.parse($("#seed").textContent),B=JSON.parse(localStorage.getItem("vg")||"null");S=(B&&(!A||B.v>=A.v))?B:(A||DEF)}catch(e){S=DEF}
+S.cfg=S.cfg||DEF.cfg;if(S.cfg.name=="NAWABI")S.cfg.name="NAWABI";if(!S.cfg.offer)S.cfg.offer=DEF.cfg.offer;S.revs=S.revs||{};if(!S.cfg.days)S.cfg.days=6;
+if(S.cats.indexOf("AutoCAD & Bikes")<0){S.cats.push("AutoCAD & Bikes");S.prods.push.apply(S.prods,DEF.prods.filter(function(p){return p.cat=="AutoCAD & Bikes"}))}
+var cat="All",q="",cart=[],editId=null,own=false;
+var STAT=["Order received","Confirmed","Packed","Shipped","Out for delivery","Delivered","Cancelled"];
+function save(){S.v=Date.now();try{localStorage.setItem("vg",JSON.stringify(S))}catch(e){alert("Memory full ho gayi. Purani photos delete karo ya chhoti photos lagao.")}}
+function orders(){try{return JSON.parse(localStorage.getItem("vo")||"[]")}catch(e){return[]}}
+function saveOrder(o){var L=orders();L.unshift(o);try{localStorage.setItem("vo",JSON.stringify(L.slice(0,50)))}catch(e){}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inr(n){return "₹"+Number(n||0).toLocaleString("en-IN")}
+function wa(t,ph){return "https://wa.me/"+(ph||S.cfg.phone)+"?text="+encodeURIComponent(t)}
+function sizes(p){return String(p.sizes||"").split(",").map(function(s){return s.trim()}).filter(Boolean)}
+function pct(p){var o=p.off;if(o===undefined||o===null||o==="")o=(S.cfg.offer&&S.cfg.offer.on)?S.cfg.offer.pct:0;return Math.min(90,Math.max(0,Number(o)||0))}
+function ep(p){return Math.round(p.price*(100-pct(p))/100)}
+function pr(p){return inr(ep(p))+(pct(p)?'<span class="was">'+inr(p.price)+'</span>':'')}
+function pol(){return"🚚 "+S.cfg.days+" din ki order handover policy: order ke "+S.cfg.days+" din ke andar aapka saaman handover / deliver ho jaayega."}
+function ban(){var o=S.cfg.offer,b=$("#offb");if(o&&o.on&&o.pct>0){b.style.display="block";b.textContent="🎉 "+o.txt+" – "+o.pct+"% OFF"}else b.style.display="none"}
+function fl(){try{return JSON.parse(localStorage.getItem("vw")||"[]")}catch(e){return[]}}
+function fav(id){return fl().indexOf(id)>-1}
+function wc(){$("#wc").textContent=fl().filter(function(i){return prod(i)}).length}
+function tf(id){var L=fl(),i=L.indexOf(id);if(i>-1)L.splice(i,1);else L.push(id);try{localStorage.setItem("vw",JSON.stringify(L))}catch(e){}wc();grid()}
+function favs(){var L=fl().map(prod).filter(Boolean),h='<h2>♥ Favourites</h2>';h+=L.length?L.map(function(p){return'<div class="row">'+(p.img?'<img alt="" src="'+p.img+'">':'<i></i>')+'<div><b>'+esc(p.title)+'</b><br><span class="note">'+inr(ep(p))+'</span></div><button class="btn o sm" onclick="det(\''+p.id+'\')">View</button><button class="btn o sm" onclick="tf(\''+p.id+'\');favs()">✕</button></div>'}).join(""):'<p class="note">Abhi koi favourite nahi. Product par ♡ dabao.</p>';
+ h+='<button class="btn o big" onclick="$(\'#dp\').close()">Close</button>';$("#dp").innerHTML=h;if(!$("#dp").open)$("#dp").showModal()}
+function rvs(id){return(S.revs&&S.revs[id])||[]}
+function stars(id){var L=rvs(id),a=L.length?L.reduce(function(t,x){return t+x.r},0)/L.length:0,t='';for(var i=1;i<=5;i++)t+=i<=Math.round(a)?'★':'☆';return'<div class="st">'+t+(L.length?' <span class="note">'+a.toFixed(1)+' ('+L.length+')</span>':' <span class="note">No reviews</span>')+'</div>'}
+function addrv(id){var n=$("#rn").value.trim(),t=$("#rt").value.trim();if(!n||!t){alert("Naam aur review likho.");return}S.revs=S.revs||{};(S.revs[id]=S.revs[id]||[]).push({n:n,r:Number($("#rr").value),t:t,d:new Date().toLocaleDateString("en-IN")});save();grid();det(id)}
+function delrv(id,k){S.revs[id].splice(k,1);save();grid();det(id)}
+function hla(p){return String(p.hl||"").split(/\n|,/).map(function(x){return x.trim()}).filter(Boolean)}
+function hl(p,n){var a=hla(p).slice(0,n);return a.length?'<ul class="hl">'+a.map(function(x){return'<li>'+esc(x)+'</li>'}).join("")+'</ul>':''}
+function oo(s){var o='<option value="">Site offer follow kare</option><option value="0"'+(s===0||s==="0"?" selected":"")+'>Koi discount nahi</option>';[5,10,15,20,25,30,40,50,60,70,80,90].forEach(function(x){o+='<option value="'+x+'"'+(s!==""&&s!=null&&s==x?" selected":"")+'>'+x+'% OFF</option>'});return o}
+function po2(id,v){prod(id).off=v===""?"":Number(v);save();grid()}
+function offUI(){var o=S.cfg.offer||{};return'<hr><h2>Offer (poori website)</h2><label style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="oon" style="width:auto" '+(o.on?"checked":"")+'> Offer chalu rakho</label><label>Offer ka text</label><input id="otx" value="'+esc(o.txt||"")+'"><label>Order handover policy (kitne din)</label><input id="ad" type="number" min="1" value="'+esc(S.cfg.days||6)+'"><label>Discount % (jaise 10, 50, 80)</label><input id="opc" type="number" min="0" max="90" value="'+esc(o.pct||0)+'"><p class="note">Kisi product ka alag discount Products list mein set karo – wo site offer se upar chalega.</p>'}
+function help(){document.body.classList.remove("mo");$("#dh").innerHTML='<h2>Help Centre</h2><p class="note">Koi problem ya sawaal ho to message likho – seller ke number par jaayega.</p><label>Aapka naam</label><input id="hpn"><label>Aapka message</label><textarea id="hpm" rows="4" placeholder="Apni problem / sawaal likho"></textarea><div class="two" style="margin-top:12px"><button class="btn g" onclick="hs(0)">Normal message (SMS)</button><button class="btn" onclick="hs(1)">WhatsApp</button></div><a class="btn o big" href="tel:+'+S.cfg.phone+'">📞 Call karo</a><button class="btn o big" onclick="$(\'#dh\').close()">Close</button>';$("#dh").showModal()}
+function hs(w){var m=$("#hpm").value.trim(),n=$("#hpn").value.trim();if(!m){alert("Pehle message likho.");return}var t=S.cfg.name+" Help: "+m+(n?" – "+n:"");if(w)window.open(wa(t),"_blank");else location.href="sms:+"+S.cfg.phone+"?&body="+encodeURIComponent(t)}
+function myo(){var L=orders();if(!L.length)return'<p class="note">Abhi koi order nahi hai. Jab aap order karoge, yahan dikhega.</p>';return L.map(function(o){return'<div class="oc"><b>'+esc(o.id)+'</b> <span class="bd">'+esc(o.st||STAT[0])+'</span><br><span class="note">'+esc(o.d)+' · '+esc(o.pay)+'</span><pre>'+esc(o.items||"")+'</pre><div class="tot" style="font-size:16px;margin:4px 0"><span>Total</span><span>'+inr(o.t)+'</span></div><button class="btn o sm" onclick="trk(\''+esc(o.id)+'\')">Track</button></div>'}).join("")}
+function oc(){var e=$("#oc");if(e)e.textContent=orders().length}
+$("#ordb").onclick=function(){trk()};
+$("#mic").onclick=function(){var R=window.SpeechRecognition||window.webkitSpeechRecognition,b=this,qi=$("#q"),M="Mic allow nahi hai. Browser ke address bar ke lock / settings icon se Microphone ko Allow karo, phir mic dobara dabao. (Agar file seedhe phone se khol rahe ho to Chrome mic block karta hai – website ko hosting par upload karke kholo.)";
+ if(!R){alert("Is browser mein voice search nahi chalta. Chrome use karo.");return}
+ function st(){var r=new R();r.lang="hi-IN";r.interimResults=true;b.classList.add("on");qi.placeholder="🎤 Boliye...";
+  r.onresult=function(e){var v="";for(var i=0;i<e.results.length;i++)v+=e.results[i][0].transcript;qi.value=v;q=v.toLowerCase();grid()};
+  r.onerror=function(e){if(e.error=="not-allowed"||e.error=="service-not-allowed")alert(M);else if(e.error=="no-speech")alert("Kuch sunai nahi diya, dobara bolo.")};
+  r.onend=function(){b.classList.remove("on");qi.placeholder="Search products";if(q)$("#chips").scrollIntoView({behavior:"smooth"})};
+  try{r.start()}catch(x){b.classList.remove("on")}}
+ if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)navigator.mediaDevices.getUserMedia({audio:true}).then(function(m){m.getTracks().forEach(function(t){t.stop()});st()}).catch(function(){alert(M)});else st()};
+$("#wb").onclick=favs;$("#mw").onclick=function(){document.body.classList.remove("mo");favs()};$("#mhc").onclick=help;$("#fh").onclick=help;
+function brand(){var n=S.cfg.name;["#bn","#hn","#fn","#sn"].forEach(function(s){$(s).textContent=n});document.title=n+" – Indian Luxury";
+ $("#mt").href=wa("Hello "+n+", mujhe aapse baat karni hai.");$("#ft").href=$("#mt").href;$("#fpo").innerHTML=esc(pol())+"<br><b>⚠ No return product</b>";$("#fp").textContent="Phone: +"+S.cfg.phone}
+function chips(){var h="";["All"].concat(S.cats).forEach(function(c){h+='<button class="'+(c==cat?"on":"")+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'});$("#chips").innerHTML=h;
+ var l="";S.cats.forEach(function(c){l+='<button class="m" data-c="'+esc(c)+'">'+esc(c)+'</button>'});$("#cl").innerHTML='<button class="m" data-c="All">All products</button>'+l}
+function grid(){var L=S.prods.filter(function(p){return(cat=="All"||p.cat==cat)&&(p.title+" "+p.cap+" "+p.cat).toLowerCase().indexOf(q)>-1}),h="";
+ L.forEach(function(p){var z=sizes(p),s="";
+  if(z.length)s='<select id="s'+p.id+'" aria-label="Size">'+z.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")+"</select>";
+  h+='<article class="card"><button class="hb'+(fav(p.id)?' on':'')+'" data-h="'+p.id+'" aria-label="Favourite">'+(fav(p.id)?'♥':'♡')+'</button>'+(pct(p)?'<span class="off">'+pct(p)+'% OFF</span>':'')+'<div class="pic" data-v="'+p.id+'" style="cursor:pointer">'+(p.img?'<img loading="lazy" alt="'+esc(p.title)+'" src="'+p.img+'">':"<b>N</b>")+'</div><div class="inf"><div class="ct">'+esc(p.cat)+"</div><h3 data-v='"+p.id+"' style='cursor:pointer'>"+esc(p.title)+'</h3>'+stars(p.id)+'<p>'+esc(p.cap)+'</p><div class="pr">'+pr(p)+'</div>'+hl(p,3)+s+'<button class="add" data-id="'+p.id+'">Add to cart</button>'+(own?'<button class="btn o sm" style="margin-top:6px" data-e="'+p.id+'">✎ Edit / Photo</button>':"")+'</div></article>'});
+ $("#grid").innerHTML=h||'<p class="empty">Is category mein abhi koi product nahi hai.</p>'}
+function go(c){cat=c;chips();grid();document.body.classList.remove("mo");$("#chips").scrollIntoView({behavior:"smooth"})}
+$("#chips").onclick=$("#cl").onclick=function(e){var c=e.target.getAttribute("data-c");if(c!=null)go(c)};
+$("#q").oninput=function(){q=this.value.toLowerCase();grid()};
+$("#mb").onclick=function(){document.body.classList.add("mo")};$("#ov").onclick=function(){document.body.classList.remove("mo")};
+$("#mh").onclick=function(){q="";$("#q").value="";cat="All";chips();grid();document.body.classList.remove("mo");scrollTo({top:0,behavior:"smooth"})};
+$("#mc").onclick=function(){$("#cl").classList.toggle("show")};
+$("#ms").onclick=function(){var p=prompt("Owner PIN daalo");if(p===null)return;if(p!==S.cfg.pin){alert("Galat PIN");return}document.body.classList.remove("mo");own=true;ownUI();adm();$("#da").showModal()};
+$("#mk").onclick=function(){document.body.classList.remove("mo");trk()};$("#fk").onclick=trk;
+$("#grid").onclick=function(e){var t=e.target,id=t.getAttribute("data-id");
+ if(!id){var hh=t.getAttribute("data-h");if(hh){tf(hh);return}var ed=t.getAttribute("data-e");if(ed){editId=ed;adm();$("#da").showModal();return}
+  var v=t.closest("[data-v]");if(v)det(v.getAttribute("data-v"));return}
+ var s=$("#s"+id),sz=s?s.value:"";
+ var f=cart.filter(function(i){return i.id==id&&i.size==sz})[0];if(f)f.q++;else cart.push({id:id,size:sz,q:1});cc();t.textContent="Added ✓";setTimeout(function(){t.textContent="Add to cart"},900)};
+function ownUI(){$("#ob").style.display=own?"flex":"none";document.body.style.paddingBottom=own?"64px":"0";grid()}
+function det(id){var p=prod(id);if(!p)return;var im=[p.img].concat(p.imgs||[]).filter(Boolean),z=sizes(p),h='<h2>'+esc(p.title)+'</h2><div class="note">'+esc(p.cat)+'</div>';
+ h+=im.length?'<img id="bi" alt="'+esc(p.title)+'" src="'+im[0]+'">':'<div class="pic" style="border-radius:8px"><b>N</b></div>';
+ if(im.length>1)h+='<div class="th">'+im.map(function(x){return'<img alt="" src="'+x+'" onclick="document.getElementById(\'bi\').src=this.src">'}).join("")+'</div>';
+ h+='<div class="pr" style="font-size:24px">'+pr(p)+(pct(p)?' <span class="off" style="position:static">'+pct(p)+'% OFF</span>':'')+'</div>'+stars(id)+'<p>'+esc(p.cap)+'</p>'+(p.desc?'<p style="white-space:pre-line">'+esc(p.desc)+'</p>':'');
+ if(hla(p).length)h+='<b>Highlights</b>'+hl(p,20);
+ if(z.length)h+='<label>Size chuno</label><select id="ds">'+z.map(function(x){return"<option>"+esc(x)+"</option>"}).join("")+'</select>';
+ h+='<p class="note" style="margin:4px 0">'+pol()+'</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><button class="btn g" style="flex:1" onclick="addd(\''+p.id+'\')">Add to cart</button><button class="btn" style="flex:1" onclick="buy(\''+p.id+'\')">Buy now</button><button class="btn o" onclick="tf(\''+p.id+'\');det(\''+p.id+'\')">'+(fav(p.id)?'♥':'♡')+'</button><button class="btn o" onclick="$(\'#dp\').close()">Close</button></div>';
+ var R=S.prods.filter(function(x){return x.cat==p.cat&&x.id!=p.id}).slice(0,6);
+ if(R.length)h+='<hr><b>Aapko ye bhi pasand aayega</b><div class="rel" style="margin-top:8px">'+R.map(function(x){return'<div onclick="det(\''+x.id+'\')">'+(x.img?'<img alt="" src="'+x.img+'">':'<i></i>')+esc(x.title)+'<br><b style="color:var(--gold)">'+inr(ep(x))+'</b></div>'}).join("")+'</div>';
+ var V=rvs(id);h+='<hr><b>Reviews &amp; Rating</b>'+(V.length?V.map(function(x,k){return'<div class="rv"><span class="st">'+"★".repeat(x.r)+"☆".repeat(5-x.r)+'</span> <b>'+esc(x.n)+'</b> <span class="note">'+esc(x.d)+'</span>'+(own?' <button class="btn o sm" onclick="delrv(\''+id+'\','+k+')">✕</button>':'')+'<br>'+esc(x.t)+'</div>'}).join(""):'<p class="note">Abhi koi review nahi. Pehla review aap likho!</p>')+'<label>Rating</label><select id="rr"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option><option value="2">★★ (2)</option><option value="1">★ (1)</option></select><label>Aapka naam</label><input id="rn"><label>Review</label><textarea id="rt" rows="2"></textarea><button class="btn g" style="margin-top:8px" onclick="addrv(\''+id+'\')">Review submit karo</button>';
+ $("#dp").innerHTML=h;if(!$("#dp").open)$("#dp").showModal();$("#dp").scrollTop=0}
+function buy(id){var s=$("#ds"),sz=s?s.value:"",f=cart.filter(function(i){return i.id==id&&i.size==sz})[0];if(f)f.q++;else cart.push({id:id,size:sz,q:1});cc();$("#dp").close();rc();$("#dc").showModal()}
+function addd(id){var s=$("#ds"),sz=s?s.value:"",f=cart.filter(function(i){return i.id==id&&i.size==sz})[0];if(f)f.q++;else cart.push({id:id,size:sz,q:1});cc();$("#dp").close()}
+function rx(i){var p=prod(editId);p.imgs.splice(i,1);save();grid();adm()}
+function ol(){var L=orders();if(!L.length)return'<p class="note">Is phone par koi order nahi.</p>';return L.map(function(o){return'<div class="row"><div><b>'+esc(o.id)+'</b> · '+inr(o.t)+' · '+esc(o.pay)+'<br><span class="note">'+esc(o.d)+'<br>'+esc(o.addr)+'</span><br><select class="sm" onchange="setst(\''+esc(o.id)+'\',this.value)">'+STAT.map(function(x){return"<option"+(x==o.st?" selected":"")+">"+x+"</option>"}).join("")+'</select></div></div>'}).join("")}
+function prod(id){return S.prods.filter(function(p){return p.id==id})[0]}
+function total(){return cart.reduce(function(t,i){var p=prod(i.id);return t+(p?ep(p)*i.q:0)},0)}
+function cc(){$("#cc").textContent=cart.reduce(function(n,i){return n+i.q},0)}
+$("#cb").onclick=function(){rc();$("#dc").showModal()};
+function rc(){if(!cart.length){$("#cbody").innerHTML='<p>Cart khaali hai.</p><button class="btn" onclick="$(\'#dc\').close()">Shopping karo</button>';return}
+ var h="";cart.forEach(function(i,k){var p=prod(i.id);if(!p)return;
+  h+='<div class="row">'+(p.img?'<img alt="" src="'+p.img+'">':"<i></i>")+"<div><b>"+esc(p.title)+"</b><br><span class='note'>"+(i.size?"Size: "+esc(i.size)+" · ":"")+inr(ep(p))+'</span></div><button class="btn o sm" onclick="qty('+k+',-1)">−</button><b>'+i.q+'</b><button class="btn o sm" onclick="qty('+k+',1)">+</button></div>'});
+ var fl=["Ground Floor","1st Floor","2nd Floor","3rd Floor","4th Floor","5th Floor","Above 5th Floor"].map(function(x){return"<option>"+x+"</option>"}).join("");
+ h+='<p class="note">'+pol()+'</p><div class="tot"><span>Total</span><span>'+inr(total())+'</span></div>'+
+ '<label>Aapka naam</label><input id="cn"><label>Mobile number</label><input id="cm" type="tel" maxlength="10">'+
+ '<div class="two"><div><label>Pincode</label><input id="cp" type="tel" maxlength="6" inputmode="numeric"></div><div><label>Floor</label><select id="cf">'+fl+'</select></div></div>'+
+ '<label>House / Building / Flat no.</label><input id="cbg">'+
+ '<label>Area / Street / City</label><textarea id="ca" rows="2"></textarea>'+
+ '<label>Landmark (paas ki jagah)</label><input id="cl2" placeholder="jaise: school ke saamne">'+
+ '<label>Payment</label><div class="pay"><label><input type="radio" name="py" value="Cash on Delivery" checked> Cash on Delivery</label><label><input type="radio" name="py" value="PhonePe"> PhonePe</label><label><input type="radio" name="py" value="Paytm"> Paytm</label><label><input type="radio" name="py" value="Google Pay"> Google Pay</label><label><input type="radio" name="py" value="UPI"> Other UPI</label></div><div id="pn" class="note"></div>'+
+ '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn g" style="flex:1" onclick="order()">Place order</button><button class="btn o" onclick="$(\'#dc\').close()">Close</button></div>';
+ $("#cbody").innerHTML=h;$("#cbody").onchange=pn;pn()}
+function qty(k,d){cart[k].q+=d;if(cart[k].q<1)cart.splice(k,1);cc();rc()}
+function pm(){return document.querySelector('input[name=py]:checked').value}
+var SCH={PhonePe:"phonepe://pay?",Paytm:"paytmmp://pay?","Google Pay":"tez://upi/pay?",UPI:"upi://pay?"};
+function paylink(m,t){var s=SCH[m];if(!S.cfg.upi)return s.replace(/pay\?$/,"");return s+"pa="+encodeURIComponent(S.cfg.upi)+"&pn="+encodeURIComponent(S.cfg.name)+"&am="+t+"&cu=INR"}
+function pn(){var m=pm(),n=$("#pn");if(!n)return;if(m=="Cash on Delivery"){n.textContent="Saaman milne par payment karein. Order ki khabar seller ko turant WhatsApp par jaayegi.";return}
+ n.innerHTML='Order place karne par '+esc(m)+' app apne aap khulega.<a class="btn g big" href="'+paylink(m,total())+'">📲 '+esc(m)+' abhi kholo</a>'+(S.cfg.upi?'':'<br><span style="color:#b3261e">Seller ne abhi UPI ID set nahi ki, isliye app khulega par amount khud bharna hoga.</span>')}
+function order(){var n=$("#cn").value.trim(),m=$("#cm").value.replace(/\D/g,""),pc=$("#cp").value.replace(/\D/g,""),b=$("#cbg").value.trim(),a=$("#ca").value.trim(),lm=$("#cl2").value.trim(),f=$("#cf").value;
+ if(!n||m.length<10||pc.length!=6||!b||!a){alert("Naam, 10 digit mobile, 6 digit pincode, building aur area bharo.");return}
+ var id="NB"+Date.now().toString(36).toUpperCase().slice(-6),pay=pm(),t=total(),items="";
+ cart.forEach(function(i,k){var p=prod(i.id);if(p)items+=(k+1)+") "+p.title+(i.size?" (Size: "+i.size+")":"")+" x"+i.q+" = "+inr(ep(p)*i.q)+(pct(p)?" ("+pct(p)+"% OFF)":"")+"\n"});
+ var addr=b+", "+f+", "+a+(lm?", Landmark: "+lm:"")+" - "+pc;
+ var msg="*Naya Order – "+S.cfg.name+"*\nOrder ID: *"+id+"*\n\n"+items+"\n*Total: "+inr(t)+"*\n"+
+  (pay=="Cash on Delivery"?"💵 *CASH ON DELIVERY* – "+inr(t)+" delivery par collect karna hai":"Payment: "+pay+" (customer app se pay kar raha hai)")+
+  "\n\nPolicy: "+S.cfg.days+" din mein handover, No return\nNaam: "+n+"\nMobile: "+m+"\nPincode: "+pc+"\nBuilding: "+b+"\nFloor: "+f+"\nArea: "+a+"\nLandmark: "+(lm||"-")+"";
+ saveOrder({id:id,d:new Date().toLocaleString("en-IN"),t:t,pay:pay,items:items,addr:addr,st:STAT[0]});oc();
+ var h='<h2>Order ho gaya ✓</h2><div class="ok">Order ID: <b>'+id+'</b><br><span class="note">Isse save kar lo, tracking ke liye chahiye.</span><br>'+pol()+'</div>';
+ if(pay!="Cash on Delivery")h+='<a class="btn g big" href="'+paylink(pay,t)+'">1. '+esc(pay)+' kholo &amp; '+inr(t)+' pay karo</a>';
+ h+='<a class="btn big" target="_blank" rel="noopener" href="'+wa(msg)+'">'+(pay=="Cash on Delivery"?"Order seller ko WhatsApp par bhejo":"2. Payment ke baad order WhatsApp par bhejo")+'</a>'+
+  '<button class="btn o big" onclick="$(\'#dc\').close();trk(\''+id+'\')">Order track karo</button>';
+ $("#cbody").innerHTML=h;cart=[];cc();
+ if(pay=="Cash on Delivery")window.open(wa(msg),"_blank");else location.href=paylink(pay,t)}
+/* ---- Tracking ---- */
+function trk(id){var h='<h2>📦 Track Order</h2><p class="note">Order ID (Track ID) daalo jo order karte waqt mili thi.</p><label>Track ID</label><input id="ti" value="'+esc(id||"")+'" placeholder="jaise NB1A2B3C" autocapitalize="characters"><button class="btn g big" style="margin-top:10px" onclick="trk2()">Track karo</button><div id="tr"></div>';
+ $("#dt").innerHTML=h;if(!$("#dt").open)$("#dt").showModal();if(id)trk2()}
+var ICO=["📝","✅","🎁","🚚","🛵","🏠"],LBL=["Order received","Confirmed","Packed","Shipped (Shipping)","Out for delivery","Delivered"];
+function trk2(){var id=$("#ti").value.trim().toUpperCase(),o=orders().filter(function(x){return x.id==id})[0],r=$("#tr");
+ if(!id){r.innerHTML='<p class="note">Pehle Track ID daalo.</p>';return}
+ var ask='<a class="btn g big" target="_blank" rel="noopener" href="'+wa("Order ID "+id+" ka status batao please.")+'">Seller se status poochho (WhatsApp)</a>';
+ if(!o){r.innerHTML='<p class="note">Ye Track ID is phone par nahi mila. ID dobara check karo ya seller se WhatsApp par poochho.</p>'+ask;return}
+ var i=STAT.indexOf(o.st),h='<div class="ok"><b>'+esc(o.id)+'</b> · '+esc(o.d)+'<br>Total: '+inr(o.t)+' · '+esc(o.pay)+'<br><span class="note">'+esc(o.addr)+'</span><pre class="note" style="white-space:pre-wrap;margin:6px 0 0;font:inherit">'+esc(o.items||"")+'</pre></div>';
+ if(o.st=="Cancelled")h+='<div style="padding:8px 0;font-weight:700;color:#b3261e">❌ Order Cancelled</div>';
+ else LBL.forEach(function(s,k){h+='<div style="padding:7px 0;'+(k<=i?'font-weight:700;color:var(--gold)':'color:var(--mut)')+'">'+(k<=i?'● ':'○ ')+ICO[k]+' '+s+(k==i?' ← abhi yahan':'')+'</div>'});
+ r.innerHTML=h+'<p class="note">Latest status seller se bhi WhatsApp par milta hai.</p>'+ask}
+function setst(id,v){var L=orders();L.forEach(function(o){if(o.id==id)o.st=v});try{localStorage.setItem("vo",JSON.stringify(L))}catch(e){}}
+/* ---- Owner settings ---- */
+function adm(){var h='<h2>Owner Settings</h2><label>Store name</label><input id="an" value="'+esc(S.cfg.name)+'"><label>WhatsApp number (91 ke saath)</label><input id="ap" value="'+esc(S.cfg.phone)+'"><label>UPI ID (jaise name@upi) – PhonePe/Paytm payment yahi aayega</label><input id="au" value="'+esc(S.cfg.upi)+'"><label>Owner PIN</label><input id="ak" value="'+esc(S.cfg.pin)+'"><label>Categories (comma se alag)</label><textarea id="ac" rows="2">'+esc(S.cats.join(", "))+'</textarea>'+offUI()+'<button class="btn" style="margin-top:10px" onclick="scfg()">Save settings</button><hr>';
+ var e=editId?prod(editId):{title:"",cap:"",price:"",cat:S.cats[0],sizes:"",img:""};
+ h+='<h2>'+(editId?"Product edit":"Naya product")+'</h2><label>Photo upload</label><input id="pf" type="file" accept="image/*">'+(e.img?'<img alt="" src="'+e.img+'" style="width:70px;margin-top:6px;border-radius:6px">':"")+''+(e.imgs&&e.imgs.length?'<div>'+e.imgs.map(function(x,i){return'<span style="position:relative;display:inline-block;margin:6px 6px 0 0"><img alt="" src="'+x+'" style="width:56px;border-radius:6px"><button class="btn o sm" style="position:absolute;top:-6px;right:-6px;padding:0 6px" onclick="rx('+i+')">✕</button></span>'}).join("")+'</div>':"")+'<label>Aur photos (4 tak, alag angle)</label><input id="px" type="file" accept="image/*" multiple><label>Title</label><input id="pt" value="'+esc(e.title)+'"><label>Caption</label><input id="pc" value="'+esc(e.cap)+'"><label>Poori detail (fabric, fit, care...)</label><textarea id="pd" rows="3">'+esc(e.desc)+'</textarea><label>Price (₹)</label><input id="pr" type="number" value="'+esc(e.price)+'"><label>Category</label><select id="pk">'+S.cats.map(function(c){return"<option"+(c==e.cat?" selected":"")+">"+esc(c)+"</option>"}).join("")+'</select><label>Sizes (jaise S,M,L,XL ya 6,7,8, khaali = no size)</label><input id="pz" value="'+esc(e.sizes)+'">'+'<label>Is product par discount</label><select id="po">'+oo(e.off)+'</select><label>Highlights (comma ya nayi line se, jaise: Pure cotton, Slim fit)</label><textarea id="ph" rows="2">'+esc(e.hl)+'</textarea>'+
+ '<div style="margin-top:10px;display:flex;gap:8px"><button class="btn g" onclick="sp()">Save product</button>'+(editId?'<button class="btn o" onclick="editId=null;adm()">Cancel</button>':"")+'</div><hr><h2>Products &amp; Price</h2>';
+ S.prods.forEach(function(p){h+='<div class="row">'+(p.img?'<img alt="" src="'+p.img+'">':"<i></i>")+'<div><b>'+esc(p.title)+'</b><br><span class="note">'+esc(p.cat)+'</span></div><input class="pp" type="number" value="'+p.price+'" onchange="pp(\''+p.id+'\',this.value)" aria-label="Price"><select class="sm" onchange="po2(\''+p.id+'\',this.value)">'+oo(p.off)+'</select><button class="btn o sm" onclick="editId=\''+p.id+'\';adm()">Edit</button><button class="btn o sm" onclick="dp(\''+p.id+'\')">Delete</button></div>'});
+ h+='<hr><h2>Orders (is phone par)</h2>'+ol()+'<p class="note">Dusre phone se aaye orders aapko WhatsApp par milte hain.</p><hr><h2>Customer ko order update bhejo</h2><label>Order ID</label><input id="oi"><label>Customer ka mobile</label><input id="om" type="tel"><label>Status</label><select id="os">'+STAT.map(function(s){return"<option>"+s+"</option>"}).join("")+'</select><button class="btn" style="margin-top:10px" onclick="su()">WhatsApp par update bhejo</button>'+
+ '<hr><button class="btn g" onclick="ex()">Download updated website</button><p class="note">Photos aur prices abhi sirf is browser mein saved hain. Jab products ready ho jaayein, ye button dabakar nayi file download karo aur wahi hosting par upload karo, tab sabhi customers ko dikhega.</p><button class="btn o" onclick="$(\'#da\').close()">Close</button>';
+ $("#da").innerHTML=h}
+function su(){var id=$("#oi").value.trim().toUpperCase(),m=$("#om").value.replace(/\D/g,"");if(!id||m.length<10){alert("Order ID aur customer ka mobile bharo.");return}
+ if(m.length==10)m="91"+m;window.open(wa("*"+S.cfg.name+"* – Aapke order "+id+" ka status: *"+$("#os").value+"*. Dhanyawad!",m),"_blank")}
+function scfg(){var p=$("#ap").value.replace(/\D/g,"");if(p.length==10)p="91"+p;S.cfg={name:$("#an").value.trim()||"NAWABI",phone:p,upi:$("#au").value.trim(),pin:$("#ak").value.trim()||"1234",days:Math.max(1,Number($("#ad").value)||6),offer:{on:$("#oon").checked,txt:$("#otx").value.trim()||"Special Offer",pct:Math.min(90,Math.max(0,Number($("#opc").value)||0))}};
+ S.cats=$("#ac").value.split(",").map(function(c){return c.trim()}).filter(Boolean);save();brand();ban();chips();grid();adm();alert("Settings save ho gayi.")}
+function shrink(f,cb){var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var s=Math.min(1,700/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.78))};i.src=r.result};r.readAsDataURL(f)}
+function sp(){var t=$("#pt").value.trim();if(!t||!$("#pr").value){alert("Title aur price zaroori hain.");return}
+ var f=$("#pf").files[0],xs=Array.prototype.slice.call($("#px").files,0,4),old=editId?prod(editId):null,e0=old&&old.imgs?old.imgs.slice():[],added=[];
+ function fin(img){var o={id:old?old.id:"p"+Date.now(),title:t,cap:$("#pc").value.trim(),desc:$("#pd").value.trim(),price:Number($("#pr").value),cat:$("#pk").value,sizes:$("#pz").value.trim(),img:img,imgs:e0.concat(added).slice(0,5),off:$("#po").value===""?"":Number($("#po").value),hl:$("#ph").value.trim()};
+  if(old)S.prods[S.prods.indexOf(old)]=o;else S.prods.unshift(o);editId=null;save();grid();adm()}
+ function nx(img){if(!xs.length){fin(img);return}shrink(xs.shift(),function(d){added.push(d);nx(img)})}
+ if(f)shrink(f,nx);else nx(old?old.img:"")}
+function pp(id,v){prod(id).price=Number(v)||0;save();grid()}
+function dp(id){if(confirm("Ye product delete karein?")){S.prods=S.prods.filter(function(p){return p.id!=id});save();grid();adm()}}
+function ex(){save();var c=document.documentElement.cloneNode(true);c.querySelector("#seed").textContent=JSON.stringify(S).replace(/</g,"\\u003c");
+ ["#grid","#chips","#cl","#cbody","#da","#dt","#dp","#dh"].forEach(function(s){c.querySelector(s).innerHTML=""});c.querySelectorAll("dialog").forEach(function(d){d.removeAttribute("open")});c.querySelector("body").className="";c.querySelector("#sp").className="";
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html>\n"+c.outerHTML],{type:"text/html"}));a.download="nawabi-website.html";a.click()}
+brand();ban();wc();oc();chips();grid();
+["#dc","#dt","#da","#dp","#dh"].forEach(function(s){var d=$(s);
+ function ax(){var f=d.firstElementChild;if(!f||!f.classList.contains("x")){var b=document.createElement("button");b.className="x";b.setAttribute("aria-label","Close");b.setAttribute("onclick","this.closest('dialog').close()");b.textContent="✕";d.insertBefore(b,d.firstChild)}}
+ new MutationObserver(ax).observe(d,{childList:true});ax();
+ d.addEventListener("click",function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()})});
+setTimeout(function(){$("#sp").classList.add("hide")},4200);$("#sp").onclick=function(){this.classList.add("hide")};
+</script>
+</body>
+</html>
